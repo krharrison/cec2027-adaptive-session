@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b2e">
+  <meta name="description" content="Adaptive Evolutionary Computation and Swarm Intelligence Algorithms — a special session at IEEE CEC 2027, Edinburgh, Scotland.">
+  <meta property="og:title" content="Adaptive Evolutionary Computation and Swarm Intelligence Algorithms | IEEE CEC 2027">
+  <meta property="og:description" content="A forum for theoretical, methodological and applied advances in adaptive evolutionary computation and swarm intelligence.">
+  <title>Adaptive Evolutionary Computation and Swarm Intelligence Algorithms | IEEE CEC 2027</title>
+  <style>
+    :root {
+      --ink: #172235;
+      --muted: #586678;
+      --navy: #111b2e;
+      --navy-2: #1c2b45;
+      --teal: #65dec7;
+      --teal-dark: #087d76;
+      --amber: #f1bf72;
+      --paper: #f5f7f5;
+      --white: #fff;
+      --line: #e2e9e6;
+      --shadow: 0 18px 50px rgba(22, 39, 56, .08);
+      --radius: 22px;
+      --width: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: absolute; inset: 0 0 auto; z-index: 5;
+      color: #f7fbfa;
+    }
+    .nav {
+      min-height: 82px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+    }
+    .brand { display: flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 750; letter-spacing: -.02em; }
+    .brand { display: flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 750; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 35px; height: 35px; border-radius: 11px; display: grid; place-items: center;
+      color: var(--navy); background: var(--teal); font-size: 17px; font-weight: 900;
+      box-shadow: 0 0 28px rgba(101,222,199,.24);
+    }
+    .brand small { display: block; color: #aab8c6; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; font-weight: 700; line-height: 1.3; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; color: #d0d9e2; }
+    .nav-links a { text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links .nav-cta { border: 1px solid rgba(101,222,199,.55); color: var(--teal); padding: 9px 15px; border-radius: 999px; font-weight: 700; }
+    .hero {
+      position: relative; overflow: hidden; isolation: isolate; color: #f8fbfa;
+      min-height: 660px; padding: 150px 0 78px;
+      background:
+        radial-gradient(ellipse at 82% 32%, rgba(40,145,137,.23), transparent 35%),
+        radial-gradient(ellipse at 14% 96%, rgba(89,115,174,.18), transparent 42%),
+        linear-gradient(118deg, #10192b 0%, #15243b 62%, #122b3a 100%);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .28;
+      background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+      background-size: 54px 54px; mask-image: linear-gradient(to bottom, black, transparent 93%);
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; right: -190px; bottom: -300px;
+      border: 1px solid rgba(101,222,199,.18); border-radius: 50%; box-shadow: 0 0 0 55px rgba(101,222,199,.025), 0 0 0 110px rgba(101,222,199,.02);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 55px; align-items: center; }
+    .eyebrow { color: var(--teal); display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    h1 { margin: 23px 0 20px; max-width: 730px; font-size: clamp(42px, 5.1vw, 68px); line-height: 1.04; letter-spacing: -.055em; font-weight: 780; }
+    h1 span { color: var(--teal); }
+    .hero-copy { max-width: 640px; color: #c4d0dc; font-size: 17px; line-height: 1.75; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border-radius: 999px; padding: 0 21px; font-size: 13px; font-weight: 800; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #102235; background: var(--teal); box-shadow: 0 10px 28px rgba(101,222,199,.16); }
+    .button-primary:hover { background: #83ebd8; box-shadow: 0 14px 32px rgba(101,222,199,.24); }
+    .button-ghost { color: #edf5f4; border: 1px solid rgba(255,255,255,.23); }
+    .button-ghost:hover { border-color: var(--teal); color: var(--teal); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 40px; color: #a9b8c7; font-size: 12px; }
+    .hero-meta span { display: inline-flex; gap: 8px; align-items: center; }
+    .hero-meta b { color: #f6faf9; font-weight: 700; }
+    .meta-dot { width: 5px; height: 5px; display: inline-block; border-radius: 50%; background: var(--amber); }
+    .visual {
+      position: relative; min-height: 390px; display: grid; place-items: center;
+    }
+    .visual-orbit { width: min(100%, 420px); aspect-ratio: 1; position: relative; border-radius: 50%; border: 1px solid rgba(128,215,207,.18); }
+    .visual-orbit::before, .visual-orbit::after { content: ""; position: absolute; inset: 9%; border: 1px solid rgba(128,215,207,.19); border-radius: 50%; transform: rotate(-31deg) scaleY(.57); }
+    .visual-orbit::after { inset: 4%; transform: rotate(50deg) scaleY(.58); border-color: rgba(241,191,114,.24); }
+    .core {
+      position: absolute; left: 50%; top: 50%; width: 142px; height: 142px; transform: translate(-50%,-50%);
+      display: flex; align-items: center; justify-content: center; flex-direction: column; border-radius: 50%;
+      background: linear-gradient(145deg, rgba(101,222,199,.22), rgba(33,67,91,.65));
+      border: 1px solid rgba(132,238,220,.62); box-shadow: 0 0 65px rgba(68,199,183,.17), inset 0 0 28px rgba(101,222,199,.12);
+      text-align: center;
+    }
+    .core strong { font-size: 32px; line-height: 1; letter-spacing: -.06em; color: var(--teal); }
+    .core small { margin-top: 7px; font-size: 9px; letter-spacing: .16em; color: #d2e6e1; text-transform: uppercase; font-weight: 800; }
+    .node { position: absolute; display: flex; align-items: center; gap: 9px; color: #dbe6ec; font-size: 11px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
+    .node i { width: 10px; height: 10px; border-radius: 50%; display: block; background: var(--teal); box-shadow: 0 0 18px rgba(101,222,199,.8); }
+    .node.n1 { top: 10%; left: 6%; } .node.n2 { top: 22%; right: -2%; } .node.n3 { bottom: 15%; right: 3%; }
+    .node.n4 { bottom: 4%; left: 10%; } .node.n5 { top: 49%; left: -9%; }
+    .node.n2 i, .node.n4 i { background: var(--amber); box-shadow: 0 0 18px rgba(241,191,114,.75); }
+    .float-tag { position: absolute; border: 1px solid rgba(255,255,255,.15); background: rgba(20,35,55,.84); backdrop-filter: blur(12px); border-radius: 12px; padding: 10px 13px; color: #c9d7df; font-size: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.15); }
+    .float-tag b { display: block; color: #fff; font-size: 12px; margin-bottom: 2px; }
+    .float-tag.t1 { left: 3%; top: 24%; } .float-tag.t2 { right: 1%; bottom: 22%; }
+    .conference-strip { background: #fff; border-bottom: 1px solid var(--line); }
+    .strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; }
+    .strip-item { display: flex; align-items: center; gap: 12px; }
+    .strip-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 12px; color: var(--teal-dark); background: #e8f7f3; }
+    .strip-item small { display: block; color: #82908f; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .strip-item strong { color: var(--ink); display: block; font-size: 13px; }
+    .strip-divider { width: 1px; height: 35px; background: var(--line); }
+    section { padding: 94px 0; }
+    .section-heading { max-width: 740px; margin-bottom: 36px; }
+    .section-kicker { display: block; color: var(--teal-dark); font-size: 18px; letter-spacing: .17em; text-transform: uppercase; font-weight: 850; margin-bottom: 12px; }
+    h2 { margin: 0; font-size: clamp(30px, 3.6vw, 43px); line-height: 1.13; letter-spacing: -.045em; font-weight: 780; }
+    .section-heading p { color: var(--muted); font-size: 16px; line-height: 1.8; margin: 17px 0 0; }
+    .scope { display: grid; grid-template-columns: .74fr 1.26fr; align-items: start; gap: 64px; }
+    .scope-aside { position: sticky; top: 34px; padding: 27px; background: var(--navy); color: #eef8f4; border-radius: var(--radius); overflow: hidden; }
+    .scope-aside::after { content: ""; position: absolute; width: 180px; height: 180px; right: -75px; bottom: -95px; border: 1px solid rgba(101,222,199,.4); border-radius: 50%; box-shadow: 0 0 0 25px rgba(101,222,199,.04), 0 0 0 50px rgba(101,222,199,.03); }
+    .scope-aside .big-number { font-size: 50px; font-weight: 800; letter-spacing: -.07em; color: var(--teal); line-height: 1; }
+    .scope-aside h3 { font-size: 17px; letter-spacing: -.02em; margin: 13px 0 8px; }
+    .scope-aside p { position: relative; z-index: 1; color: #b5c6d0; font-size: 13px; line-height: 1.7; margin: 0; }
+    .scope-copy p { margin: 0 0 18px; color: #4d5d6e; font-size: 15px; line-height: 1.9; }
+    .scope-copy p:last-child { margin-bottom: 0; }
+    .topics-section { background: #edf3f0; }
+    .topics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .topic {
+      min-height: 90px; padding: 18px 17px; display: flex; gap: 13px; align-items: flex-start;
+      background: rgba(255,255,255,.8); border: 1px solid #e0e9e5; border-radius: 15px;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .topic:hover { transform: translateY(-3px); border-color: #b7dcd1; box-shadow: 0 12px 24px rgba(22,39,56,.05); }
+    .topic-num { color: #0a8a80; background: #e1f5ee; width: 27px; height: 27px; border-radius: 9px; flex: 0 0 27px; display: grid; place-items: center; font-size: 10px; font-weight: 850; }
+    .topic span:last-child { color: #354658; font-size: 13px; line-height: 1.55; font-weight: 650; }
+    .organisers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .person-card { position: relative; padding: 26px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 360px; }
+    .person-top { display: flex; align-items: center; gap: 14px; margin-bottom: 19px; }
+    .avatar { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(145deg, #dbf5ed, #e9efff); color: #146d69; font-size: 14px; font-weight: 850; letter-spacing: -.04em; }
+    .person-card:nth-child(2) .avatar { background: linear-gradient(145deg, #f9e9cf, #f7e5e6); color: #996333; }
+    .person-card:nth-child(3) .avatar { background: linear-gradient(145deg, #e2e8fc, #e3f4f1); color: #465b9d; }
+    .person-card h3 { margin: 0; font-size: 17px; letter-spacing: -.035em; line-height: 1.3; }
+    .person-role { color: #728091; font-size: 11px; line-height: 1.5; margin-top: 4px; }
+    .person-card p { font-size: 13px; color: #5b6877; line-height: 1.75; margin: 0 0 22px; }
+    .person-link { margin-top: auto; padding-top: 15px; border-top: 1px solid #edf0ee; font-size: 12px; font-weight: 800; color: var(--teal-dark); text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
+    .person-link:hover { color: #075c58; }
+    .dates-section { background: var(--navy); color: #f8fbfa; position: relative; overflow: hidden; }
+    .dates-section::before { content: ""; position: absolute; width: 550px; height: 550px; top: -370px; right: -130px; border: 1px solid rgba(101,222,199,.18); border-radius: 50%; box-shadow: 0 0 0 50px rgba(101,222,199,.025), 0 0 0 100px rgba(101,222,199,.02); }
+    .dates-section .section-kicker { color: var(--teal); }
+    .dates-section .section-heading p { color: #aebdca; }
+    .dates-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; position: relative; }
+    .date-card { min-height: 182px; padding: 20px 17px; border-radius: 16px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.055); display: flex; flex-direction: column; }
+    .date-card.featured { background: rgba(101,222,199,.12); border-color: rgba(101,222,199,.52); }
+    .date-type { font-size: 9px; text-transform: uppercase; letter-spacing: .13em; color: #9eafbf; font-weight: 850; line-height: 1.4; }
+    .date-card.featured .date-type { color: var(--teal); }
+    .date-day { font-size: 31px; letter-spacing: -.06em; font-weight: 800; line-height: 1.15; margin: 18px 0 8px; color: #fff; }
+    .date-day small { font-size: 13px; letter-spacing: 0; color: var(--amber); }
+    .date-label { color: #c0ccd6; font-size: 12px; line-height: 1.5; }
+    .date-note { color: #8fa3b2; font-size: 10px; margin-top: auto; padding-top: 12px; }
+    .dates-footnote { margin: 20px 0 0; color: #9bacba; font-size: 11px; }
+    .submit-section { padding: 70px 0; }
+    .submit-panel { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 36px 42px; background: linear-gradient(115deg, #dff5ee, #f5f4e9); border: 1px solid #d7ebe3; border-radius: 25px; }
+    .submit-panel h2 { font-size: clamp(25px, 3vw, 34px); max-width: 640px; }
+    .submit-panel p { margin: 10px 0 0; max-width: 650px; color: #596b70; font-size: 13px; }
+    .submit-panel .button { flex: 0 0 auto; }
+    .contact { padding: 0 0 85px; }
+    .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 26px 30px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+    .contact-label { color: #82908e; text-transform: uppercase; font-size: 9px; letter-spacing: .16em; font-weight: 850; }
+    .contact-card h3 { margin: 3px 0 0; font-size: 18px; letter-spacing: -.03em; }
+    .contact-card p { color: #687787; font-size: 12px; margin: 2px 0 0; }
+    .contact-email { display: inline-flex; align-items: center; gap: 10px; color: var(--teal-dark); text-decoration: none; font-weight: 800; font-size: 14px; }
+    .contact-email:hover { color: #075b55; }
+    footer { background: #0c1525; color: #93a3b3; padding: 27px 0; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    footer a { color: #c4d4db; text-decoration: none; }
+    footer a:hover { color: var(--teal); }
+    .footer-brand { color: #e8f2f0; font-weight: 800; }
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr .7fr; gap: 20px; }
+      .visual { transform: scale(.88); transform-origin: center right; }
+      .topics-grid { grid-template-columns: repeat(2, 1fr); }
+      .dates-grid { grid-template-columns: repeat(3, 1fr); }
+      .date-card { min-height: 165px; }
+      .scope { gap: 35px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(var(--width), calc(100% - 34px)); }
+      .nav { min-height: 70px; }
+      .nav-links { gap: 15px; font-size: 11px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 124px 0 53px; min-height: auto; }
+      .hero-grid { display: block; }
+      .hero-copy { font-size: 15px; }
+      .visual { min-height: 290px; width: min(100%, 380px); margin: 35px auto -8px; transform: none; }
+      .visual-orbit { width: 290px; }
+      .float-tag.t1 { left: 0; } .float-tag.t2 { right: 0; }
+      .strip-inner { align-items: flex-start; flex-wrap: wrap; gap: 17px 22px; }
+      .strip-divider { display: none; }
+      .strip-item { flex: 1 1 40%; }
+      section { padding: 70px 0; }
+      .scope { grid-template-columns: 1fr; gap: 24px; }
+      .scope-aside { position: relative; top: auto; }
+      .organisers-grid { grid-template-columns: 1fr; }
+      .person-card { min-height: 0; }
+      .dates-grid { grid-template-columns: repeat(2, 1fr); }
+      .submit-panel { align-items: flex-start; flex-direction: column; padding: 28px; }
+      .contact-card { align-items: flex-start; flex-direction: column; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      h1 { font-size: 43px; }
+      .topics-grid { grid-template-columns: 1fr; }
+      .dates-grid { grid-template-columns: 1fr 1fr; }
+      .date-card { min-height: 155px; }
+      .date-day { font-size: 27px; }
+      .hero-meta { gap: 12px 18px; }
+      .strip-item { flex-basis: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Adaptive Evolutionary Computation and Swarm Intelligence Algorithms, home">
+        <span class="brand-mark">A</span>
+        <span>Adaptive Computation<small>IEEE CEC 2027 · Special Session</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#scope">Scope</a>
+        <a href="#topics">Topics</a>
+        <a href="#organisers">Organisers</a>
+        <a href="#dates">Dates</a>
+        <a class="nav-cta" href="https://ieeecec.org/2027" target="_blank" rel="noopener noreferrer">CEC 2027 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">2027 IEEE Congress on Evolutionary Computation</div>
+          <h1 id="page-title"><span>Adaptive</span> Evolutionary Computation and Swarm Intelligence Algorithms</h1>
+          <p class="hero-copy">A special session exploring how evolutionary and swarm intelligence algorithms can adapt their behaviour online — responding to search feedback, landscape characteristics, changing environments and learned models.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#dates">View important dates <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="https://ieeecec.org/2027" target="_blank" rel="noopener noreferrer">Conference website <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="meta-dot" aria-hidden="true"></i><b>25–28 July 2027</b></span>
+            <span>Edinburgh, Scotland, UK</span>
+          </div>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="visual-orbit">
+            <div class="core"><strong>ADAPT</strong><small>feedback · learning</small></div>
+            <span class="node n1"><i></i>Search state</span>
+            <span class="node n2">Landscape<i></i></span>
+            <span class="node n3">Population<i></i></span>
+            <span class="node n4"><i></i>Strategy</span>
+            <span class="node n5"><i></i>Feedback</span>
+          </div>
+          <div class="float-tag t1"><b>Online control</b>Parameter &amp; operator choice</div>
+          <div class="float-tag t2"><b>Principled adaptation</b>Explainable performance</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="conference-strip" aria-label="Conference information">
+      <div class="wrap strip-inner">
+        <div class="strip-item">
+          <span class="strip-icon" aria-hidden="true">⌖</span>
+          <span><small>Location</small><strong>Edinburgh, Scotland, UK</strong></span>
+        </div>
+        <span class="strip-divider" aria-hidden="true"></span>
+        <div class="strip-item">
+          <span class="strip-icon" aria-hidden="true">▦</span>
+          <span><small>Conference dates</small><strong>25–28 July 2027</strong></span>
+        </div>
+        <span class="strip-divider" aria-hidden="true"></span>
+        <div class="strip-item">
+          <span class="strip-icon" aria-hidden="true">◎</span>
+          <span><small>Session emphasis</small><strong>Principled, evidence-based adaptation</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <section id="scope">
+      <div class="wrap scope">
+        <aside class="scope-aside">
+          <h3>Adapt as the search evolves.</h3>
+          <p>Move beyond fixed, pre-selected configurations towards algorithms that respond to evidence from the population, the landscape, the environment and the search process itself.</p>
+        </aside>
+        <div class="scope-copy">
+          <div class="section-heading">
+            <span class="section-kicker">Session scope</span>
+            <h2>Making optimisation algorithms responsive, robust and explainable.</h2>
+          </div>
+          <p>Evolutionary computation and swarm intelligence algorithms derive their problem-solving capabilities from interactions among populations of candidate solutions. Their performance, however, is often highly sensitive to choices concerning control parameters, operators, population structures, information-sharing mechanisms and search strategies. The most suitable configuration is generally problem dependent and may also change substantially during a single optimisation run.</p>
+          <p>Configurations selected before execution can therefore constrain performance, reduce robustness and prevent an algorithm from responding effectively to changes in the problem, environment or state of the search.</p>
+          <p>Adaptive evolutionary computation and swarm intelligence address these limitations by modifying algorithmic behaviour online. Adaptation may be based on feedback from the population, search history, landscape characteristics, environmental changes, computational resources or learned models of algorithm behaviour.</p>
+          <p>This special session provides a forum for theoretical, methodological and applied advances in adaptive evolutionary computation and swarm intelligence. Particular emphasis is placed on principled adaptation mechanisms, interpretable feedback signals, rigorous evaluation, and evidence explaining why an adaptive strategy succeeds or fails.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="topics-section" id="topics">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-kicker">Topics of interest</span>
+          <h2>What we want to explore.</h2>
+          <p>Submissions are welcome across the following themes, and related areas of adaptive evolutionary computation and swarm intelligence.</p>
+        </div>
+        <div class="topics-grid">
+          <div class="topic"><span class="topic-num">01</span><span>Adaptive and self-adaptive evolutionary and swarm intelligence algorithms</span></div>
+          <div class="topic"><span class="topic-num">02</span><span>Parameter control and online algorithm configuration</span></div>
+          <div class="topic"><span class="topic-num">03</span><span>Landscape-aware and state-aware adaptation</span></div>
+          <div class="topic"><span class="topic-num">04</span><span>Adaptive operator selection and operator credit assignment</span></div>
+          <div class="topic"><span class="topic-num">05</span><span>Reinforcement learning, meta-learning and hyper-heuristics for algorithm control</span></div>
+          <div class="topic"><span class="topic-num">06</span><span>Adaptive population sizing, topology, diversity maintenance and restructuring</span></div>
+          <div class="topic"><span class="topic-num">07</span><span>Adaptive communication, cooperation, competition and information-sharing mechanisms</span></div>
+          <div class="topic"><span class="topic-num">08</span><span>Surrogate-assisted and data-driven adaptation</span></div>
+          <div class="topic"><span class="topic-num">09</span><span>Adaptation in dynamic, uncertain, constrained, multimodal, many-objective and expensive optimisation</span></div>
+          <div class="topic"><span class="topic-num">10</span><span>Automated balancing of exploration and exploitation</span></div>
+          <div class="topic"><span class="topic-num">11</span><span>Algorithm-state identification, change detection and performance prediction</span></div>
+          <div class="topic"><span class="topic-num">12</span><span>Theoretical analysis of convergence, stability, sensitivity and adaptation dynamics</span></div>
+          <div class="topic"><span class="topic-num">13</span><span>Parameter configuration landscapes and parameter-landscape-aware tuning</span></div>
+          <div class="topic"><span class="topic-num">14</span><span>Benchmarking, reproducibility, ablation studies and empirical analysis of adaptive algorithms</span></div>
+          <div class="topic"><span class="topic-num">15</span><span>Applications to complex scientific, engineering, industrial, environmental and societal problems</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="organisers">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-kicker">The organising team</span>
+          <h2>Meet the session organisers.</h2>
+          <p>Three researchers bringing complementary expertise in evolutionary computation, swarm intelligence, optimisation and computational intelligence.</p>
+        </div>
+        <div class="organisers-grid">
+          <article class="person-card">
+            <div class="person-top">
+              <div class="avatar" aria-hidden="true">KH</div>
+              <div>
+                <h3>Dr Kyle Robert Harrison</h3>
+                <div class="person-role">Senior Lecturer, Computing and Information Technology<br>University of Newcastle, Australia</div>
+              </div>
+            </div>
+            <p>Dr Harrison’s research encompasses evolutionary computation, self-adaptive optimisation, parameter control, surrogate-assisted optimisation and fitness landscape analysis, together with applications in energy, sustainability and infrastructure systems.</p>
+            <a class="person-link" href="https://profiles.newcastle.edu.au/Kyle-Harrison" target="_blank" rel="noopener noreferrer">University Profile <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="person-card">
+            <div class="person-top">
+              <div class="avatar" aria-hidden="true">BO</div>
+              <div>
+                <h3>Professor Beatrice M. Ombuki-Berman</h3>
+                <div class="person-role">Professor, Department of Computer Science<br>Brock University, Canada</div>
+              </div>
+            </div>
+            <p>Professor Ombuki-Berman directs Brock University’s Bio-Inspired Computational Intelligence Group. Her research includes evolutionary computation, swarm intelligence, neural computation, computationally expensive optimisation and applications in network science and transportation logistics.</p>
+            <a class="person-link" href="https://brocku.ca/mathematics-science/computer-science/faculty-staff/beatrice-ombuki-berman/" target="_blank" rel="noopener noreferrer">University Profile <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="person-card">
+            <div class="person-top">
+              <div class="avatar" aria-hidden="true">AE</div>
+              <div>
+                <h3>Professor Andries P. Engelbrecht</h3>
+                <div class="person-role">Voigt Chair in Data Science, Industrial Engineering<br>Professor, Computer Science Division<br>Stellenbosch University, South Africa</div>
+              </div>
+            </div>
+            <p>Professor Engelbrecht’s research includes swarm intelligence, evolutionary computation, hyper-heuristics, fitness landscape analysis, machine learning and optimisation in dynamic, uncertain, constrained, multimodal and multi-objective environments.</p>
+            <a class="person-link" href="https://engel.pages.cs.sun.ac.za/" target="_blank" rel="noopener noreferrer">University Profile <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dates-section" id="dates">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-kicker">Mark your calendar</span>
+          <h2>Important dates.</h2>
+          <p>Paper deadlines and conference dates are taken from the official IEEE CEC 2027 website. Please check the conference site for any updates.</p>
+        </div>
+        <div class="dates-grid">
+          <article class="date-card featured">
+            <div class="date-type">Full papers</div>
+            <div class="date-day">28 FEB 2027</div>
+            <div class="date-label">Full paper submission deadline</div>
+          </article>
+          <article class="date-card">
+            <div class="date-type">Short papers</div>
+            <div class="date-day">15 MAR 2027</div>
+            <div class="date-label">Short paper submission deadline</div>
+          </article>
+          <article class="date-card">
+            <div class="date-type">Notification</div>
+            <div class="date-day">07 APR 2027</div>
+            <div class="date-label">Paper acceptance notification</div>
+          </article>
+          <article class="date-card">
+            <div class="date-type">Final submission</div>
+            <div class="date-day">01 MAY 2027</div>
+            <div class="date-label">Final paper submission &amp; early registration deadline</div>
+          </article>
+          <article class="date-card">
+            <div class="date-type">Conference</div>
+            <div class="date-day">25–28 JUL 2027</div>
+            <div class="date-label">IEEE CEC 2027 · Edinburgh, Scotland</div>
+          </article>
+        </div>
+        <p class="dates-footnote">Special-session papers are submitted through the main conference submission system and follow the same format, page limits and review standards as regular papers.</p>
+      </div>
+    </section>
+
+    <section class="submit-section">
+      <div class="wrap">
+        <div class="submit-panel">
+          <div>
+            <span class="section-kicker">Join the conversation</span>
+            <h2>Contribute to the future of adaptive optimisation.</h2>
+            <p>Review the official conference call for papers and submission instructions, or visit the IEEE CEC 2027 website for the latest conference information.</p>
+          </div>
+          <a class="button button-primary" href="https://ieeecec.org/2027/authors/call-for-papers" target="_blank" rel="noopener noreferrer">Submission Information <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="wrap">
+        <div class="contact-card">
+          <div>
+            <div class="contact-label">Corresponding organiser</div>
+            <h3>Dr Kyle Robert Harrison</h3>
+            <p>School of Computer and Information Sciences · University of Newcastle, Australia</p>
+          </div>
+          <a class="contact-email" href="mailto:Kyle.Harrison@newcastle.edu.au"><span aria-hidden="true">✉</span> Kyle.Harrison@newcastle.edu.au</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><span class="footer-brand">Adaptive Evolutionary Computation &amp; Swarm Intelligence</span><br>Special session · IEEE CEC 2027</div>
+      <div>Edinburgh, Scotland · 25–28 July 2027 · <a href="https://ieeecec.org/2027" target="_blank" rel="noopener noreferrer">Official conference website ↗</a></div>
+    </div>
+  </footer>
+</body>
+</html>
